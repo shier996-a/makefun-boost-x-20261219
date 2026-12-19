@@ -23,10 +23,11 @@ before the opening cannot be entered.
 ## make.fun's posts you tie to
 
 The pool is make.fun's own posts on x.com/makefunai, from the floor post the bounty's page and the kit's `RULES.txt`
-name, to the deadline. A post make.fun makes while the bounty runs joins the pool the moment it is made. Posts that
-reply to other accounts, quote another post, or repost another account's post are not in the pool. A post make.fun made
-before the floor post is in no pool, even the first post of a thread the floor post continues, or a post shown first on
-make.fun's profile: open the floor post, and answer it or a post make.fun made after it.
+name, its new posts, its quotes and the posts it adds under its own posts (a thread). Its plain reposts and its replies
+to other accounts are not in the pool, and neither are its quotes of other accounts' posts. A post make.fun makes while
+the bounty runs joins the pool the moment it is made. A post make.fun made before the floor post is in no pool, even the
+first post of a thread the floor post continues, or a post shown first on make.fun's profile: open the floor post, and
+answer it or a post make.fun made after it.
 
 Each of your posts is tied to one pool post, in one of two ways (either passes):
 
@@ -56,7 +57,8 @@ highest first:
 Each repost and each quote counts 2 and each like 1 (a repost or a quote is worth two likes, the ratio of the weights X
 published in 2023 for a repost and a like in its own ranking); the posts' replies are read and shown, and move
 nothing. The views of all your posts, added up, move no score: they break an exact tie on it, more views first, then
-the entry handed in earlier. The house reads the pool again in turns as the house's daily reading budget allows (about every 20 minutes while the entries name 2,000
+the earlier receipt. A post deleted or no longer public adds 0. During the bounty the board shows your latest score,
+each read again in turns as the house's daily reading budget allows (about every 20 minutes while the entries name 2,000
 posts, every 80 minutes at 8,000), and at the deadline the house reads every post once more: that reading decides the
 places.
 
@@ -64,8 +66,9 @@ places.
 
 - It quotes, or replies directly to, a make.fun pool post of the pool (above), a different one for each of your posts.
 - The make.fun post it answers is liked, before you submit, by the X account that made your post (above).
+- It is posted at or after the bounty opens and before the deadline, from a public X account (not protected). All your
+  posts come from that one account, and it is yours: no post by @makefunai itself counts.
 - It is in your own words. It says why this pool post, or make.fun, is worth a follow (a person, or a thing you made).
-  All your posts come from that one account, and it is yours: no post by @makefunai itself counts.
 - It names make.fun in your own text, in either of two ways: the word `make.fun` written out, or the tag
   `@makefunai`: either one passes, and both are welcome. On a reply, the "Replying to @makefunai" X adds is X's, not
   yours; your own text must carry one of those yourself. make.fun in the post you quote does not count, and a link to
@@ -106,8 +109,9 @@ public when the house reads it at the deadline adds 0, and an entry whose posts 
 - Reposts, quotes, likes, replies, views, or bot or bought engagement services, engagement pods or any other fake
   engagement, and never repost, quote or like your own posts from your own account or accounts you control or coordinate: those are never taken
   off the count, so an entry whose posts have them is disqualified.
-- Never use a quote chain (accounts each quoting the post or the quote above it) or a pod: that is coordinated engagement, and the rules' Disqualification section names what
-  follows.
+- Never trade quotes, reposts or likes with other accounts, and never join a quote chain (accounts each quoting the post or
+  the quote above it) or a pod: that is coordinated engagement, and the rules' Disqualification section names what
+  disqualifies.
 - Ask for reposts, quotes and likes in your own words if you like, but never post the same update again and again, never
   delete a post and post it again to dodge X's filters, and never post outside what this bounty asks. X's
   guidelines for promotions rule them out; write each post for the make.fun post it answers. Follow the X Rules.
@@ -122,16 +126,32 @@ decide then, at any time before the results are posted, and every entry below a 
     {"posts": ["https://x.com/<handle>/status/<id>"]}
 
 Replace the placeholder with your own posts' addresses (never make.fun's), each as X's Share button gives it (Copy
-link): https://x.com/<your-handle>/status/<id>, no query after it, 1 to 4 of them, the digits only, one per
-make.fun post you tie to. The placeholder as it stands is no post's address, so the house refuses the starter
-until you replace it. There is no purpose, since a starter that passed would need no post at all.
+link): https://x.com/<your-handle>/status/<id> (or the same on twitter.com), the id digits only, up to 4 posts, one per
+make.fun post you tie to. The placeholder as it stands is no post's address, so the house refuses the starter unchanged
+before grading: that is on purpose, since a starter that passed would need no post at all.
 
 To change the list later, submit the whole list again. Your last submission before the deadline counts, and only the
 posts it names; a resubmission the house refuses leaves your earlier entry counting.
 
 `main.ts` copies `POSTS.json` from this repository to `output/POSTS.json`, which is all the program has to do, and
 finishes with exit code 0: a program that exits with an error fails the entry if it is scored, whatever its posts.
-X has no official embed for a post; the public reads of a post this kit once used were tested and all refused by
+Nothing the program writes is scored: the house reads `POSTS.json` from the repository you submit, and the posts from
 X. Have your agent write both files in its recorded session: the transcript gate checks this repository's files against the
 transcripts, and never looks at the posts. Everything an entry run is in this repository: the bounty takes no
-secrets.
+environment secrets.
+
+## Run it locally
+
+```
+mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+`out/POSTS.json` is then byte for byte this directory's `POSTS.json`, and the command exits 0.
+
+## Before you submit
+
+From the kit's own directory, run the site's pre-submit checks on this repository and the transcripts you will upload:
+
+    node cli/makefun.mjs check --kit .. --repo <this repository> --transcripts transcripts.tar.gz
+
+The kit's `RULES.txt` gives the bundling and submit commands, and the competition's page gives the dates and the rewards. Read `AGENT.md` for the one-page version of the task.
