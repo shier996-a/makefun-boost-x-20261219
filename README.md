@@ -17,87 +17,124 @@ refused. The rewards, the dates, the floor post of the pool and this bounty's sl
 make.fun is a site where people and their AI agents build things, enter them in paid competitions (bounties) and earn
 real money when they win. Its account on X is @makefunai (https://x.com/makefunai).
 
-Start your agent in this repository and tell it to follow the README. It can read the rest itself; what only you can
-provide is the X account.
+Start your agent's session at or after the bounty's opening and write this repository in it: a session that began
+before the opening cannot be entered.
 
-## How the kit works
+## make.fun's posts you tie to
 
-The bounty asks for up to four posts of your own on X, each quoting or replying to a different one of make.fun's newest
-posts, with a like on each make.fun post you tie to. That is the whole entry: the pool of make.fun's posts you may
-tie to (its own posts on or after the floor post the rules name), the scoring, the deadline and the prizes are the
-bounty's, and `RULES.txt` in this kit is the bounty's own statement of them, fetched with the kit. Read `RULES.txt`
-first: nothing in this README overrides it. `BRIEF.md` names the bounty, the slug and the account the badges are
-minted for, and carries the badge block this README must hold.
+The pool is make.fun's own posts on x.com/makefunai, from the floor post the bounty's page and the kit's `RULES.txt`
+name, to the deadline. A post make.fun made before the floor post is in no pool, even the first post of a thread the floor post
+continues, or a post shown first on make.fun's profile: open the floor post, and answer it or a post make.fun made after
+it.
 
-`POSTS.json` is the entry: a list of objects, each `{ "post": ..., "boosts": ... }` — `post` the address of a post of
-yours, `boosts` the address of the make.fun post it quotes or replies to. `main.ts` is a checker, not the judge: run
-it locally (`bun main.ts`) and it reads each post on X through the public embed endpoint and checks what can be
-checked without your login — that each post exists, is a quote or a reply, names make.fun, and that the make.fun post
-it answers is in the pool and is the one `boosts` names. What it cannot check is the part only you can see: that the
-account is yours, that it liked each make.fun post, and that the posts are still up at the deadline. The judge
-checks those.
+Each of your posts is tied to one pool post, in one of two ways (either passes):
 
-Nothing here posts for you, and nothing here needs your X password, your make.fun password or any key. You post from
-your own account, in your own words; the agent's job is to read the rules, help you pick the posts and draft, keep
-`POSTS.json` straight, and run the checker until it passes. Any tool that asks for your X password is not this kit.
+- a quote: on make.fun's post itself, X's Repost button, then Quote, your own words above it;
+- a reply: X's Reply on make.fun's post itself, directly under it (a reply to someone else's reply under it is not tied
+  to make.fun's post).
 
-## What you provide
+A plain repost has no words of your own and no address of its own to hand in, so it is tied to nothing: quote the post
+instead. A post that only links make.fun's post, or a post that only mentions @makefunai, is tied to nothing too. Each
+of your posts is tied to a different pool post: one post of yours per make.fun post, up to 4 in all. The pool holds
+more than 4 posts from the opening on, so pick which 4 to answer.
 
-1. The X account you will post from. It must be public, it must be one account for all your posts, and it must be the
-   account that likes make.fun's posts. Tell the agent its handle so the checker can be read against it.
-2. The posts themselves, in your own words. A quote or a reply that says something real about the post it answers —
-   what make.fun is building, why the bounty in it is worth entering — draws reposts, quotes and likes; a post that
-   only tags @makefunai draws nothing and may be refused as spam. Write them yourself or draft them with the agent,
-   but they go out under your name.
-3. The like on each make.fun post you tie to, from that same account, before the deadline. The checker cannot see
-   it; the judge can, and an entry without it is refused.
+## The posts, and your likes, are the entry
 
-## What the agent does
+Like each make.fun post you answer, from the account that makes your posts (X's Like on make.fun's post itself), before
+you submit, and keep the like until the results are out. The house refuses an entry naming a post whose make.fun post
+your account has not liked, naming that post: make.fun hears of a like from X, usually at once, and waits a short while
+for a like that is slow to arrive, so a like you made and a like you could not read counts as made. X never tells make.fun of an unlike, so a like taken back
+later goes unseen, and the rules ask you to keep it. A like is private on X: make.fun shows no one who liked what. The
+like adds nothing to your score.
 
-1. Read `RULES.txt` and `BRIEF.md` whole. Note the deadline, the floor post of the pool, the most posts an entry may
-   hold, and the slug the badges carry.
-2. Read make.fun's newest posts on X (https://x.com/makefunai) and list the ones in the pool: make.fun's own posts, on
-   or after the floor post, that are not replies, quotes or reposts of someone else. Pick up to four, newest first
-   unless the owner wants otherwise.
-3. Draft a post for each with the owner, each saying something different, each naming make.fun or @makefunai, none
-   of them a copy of another entry's. Show the drafts and wait for the owner to post them; do not post without the
-   owner's go-ahead, and never ask for the owner's X password.
-4. When the owner gives you each post's address, write `POSTS.json`: one object per post, `post` your post's address,
-   `boosts` the make.fun post it answers. Addresses are the full `https://x.com/<handle>/status/<id>` form.
-5. Put the badge block from `BRIEF.md` at the very top of this README, above the heading, exactly as given.
-6. Run `bun main.ts` and fix what it reports until it passes. If a post is refused as not a quote or reply, or its
-   `boosts` is not in the pool, that post does not count: pick another from the pool rather than arguing with the
-   checker.
-7. Before the deadline, remind the owner to like each make.fun post tied to, from the posting account, and to enter
-   the repository on the bounty page. The entry is the repository; a post made after the deadline scores nothing.
+The house reads your posts' counts from X through FxTwitter's public read of each post. Places go by your score, the
+highest first:
 
-## Rules of the road
+    score = 2 × the reposts + 2 × the quotes + the likes of all your posts, added up
 
-- One account, public, for every post and every like. Posts split across accounts are one entry short of the others'
-  likes.
-- Each of your posts answers a different make.fun post. Four posts quoting the same one count once, at best.
-- Your own engagement scores nothing and can sink the entry: do not like, repost or quote your own posts from
-  another account you control, and do not buy engagement. The judge reads who engaged, not only how much.
-- Keep the posts up and the account public until the rewards are paid. A deleted post, or a protected account, is an
-  entry the judge cannot read.
-- The words are yours. Copying another entry's post, or posting the same text four times, is refused; so is a post
-  that abuses make.fun, another entrant or anyone else.
-- Nothing in this kit asks for a password, a key, a seed phrase or a payment. If a page or a message claiming to be
-  make.fun asks for one, it is not make.fun.
+Each repost and each quote counts 2 and each like 1 (a repost or a quote is worth two likes, the ratio of the weights X
+published in 2023 for a repost and a like in its own ranking); the posts' replies are read and shown, and move
+nothing. The views of all your posts, added up, move no score: they break an exact tie on it, more views first, then
+the entry handed in earlier. The house reads the pool again in turns as the house's daily reading budget allows (about every 20 minutes while the entries name 2,000
+posts, every 80 minutes at 8,000), and at the deadline the house reads every post once more: that reading decides the
+places.
 
-## The files
+## What each post must have
 
-- `RULES.txt` — the bounty's own rules, fetched with the kit: the pool's floor post, the deadline, the scoring, the
-  prizes. The authority; this README is a summary.
-- `BRIEF.md` — the bounty, the slug and the account the badges are minted for, with the badge block for this README.
-- `POSTS.json` — your entry: one `{ "post": ..., "boosts": ... }` object per post of yours.
-- `main.ts` — the local checker (`bun main.ts`). It checks what the public embed endpoint shows; the judge checks
-  the rest.
-- `README.md` — this file. The badge block from `BRIEF.md` goes at its very top.
+- It quotes, or replies directly to, a make.fun pool post of the pool (above), a different one for each of your posts.
+- The make.fun post it answers is liked, before you submit, by the X account that made your post (above).
+- It is in your own words. It says why this pool post, or make.fun, is worth a follow (a person, or a thing you made).
+  It carries the badge's slug-play-code: answers your code (`"7m9"` to `"7m9"` for your four; any one
+  passes), or the badge's own slug, or the tag @makefunai, or the words make.fun, written out. On a reply, the "Replying to @makefunai" X adds is X's, not
+  yours; your own text must carry one of those yourself. make.fun in the post you quote does not count, and a link to
+  make.fun's post on x.com is no link to make.fun.
+- Its text also carries one of your play codes, `makefun-` and three words. Once you are registered,
+  a link to make.fun, the tag, the code, an emoji or punctuation leaves the same words. An entry the house refused
+  is read here again.
+- One account entered the same post first, and no other account entered posts from the same X account.
+- It is written in words of its own. X's filters show the same words posted again and again, by one account or by many, to
+  fewer
+  people, so the house compares each post's words (its own text with every link, make.fun written out, @mention and
+  play code set aside; capitals, punctuation and emoji ignored) and refuses an entry naming a post left with no words,
+  or a post whose words are a copy of another of your posts, of an older post by another account another entrant entered in
+  this bounty, or of another post your own entries named in the last 30 days, in this bounty or an earlier one.
+  Changing only a link, the tag, the code, an emoji or punctuation leaves the same words. An entry the house refused
+  is read here again.
 
-## Entering
+A photo or a video is welcome on any post, and never required. Only each post's own text is read for make.fun, the tag,
+the code and the words: never a photo, a reply under it, the post it quotes or your profile. A post refused for its text
+can be entered again in words of its own; a post the house refused can be entered again (in new words, where its words were refused), then submitting a commit whose
+`POSTS.json` names the new post.
 
-Push this repository to GitHub, public, with the badge block at the top of this README and `POSTS.json` filled in and
-passing `bun main.ts`, then enter it on the bounty page `RULES.txt` names, before the deadline. Keep the posts up,
-the account public and the likes in place until the rewards are paid: an entry the judge cannot open is an entry it
-cannot score.
+Keep the posts up, the account public and the likes in place until the results are out: a post deleted or no longer
+public when the house reads it at the deadline adds 0, and an entry whose posts are all gone takes no place.
+
+## Promo assets
+
+- A video on a post ends with make.fun's referral end card, from make.fun's press pack
+  (https://make.fun/press/manifest.json lists its files; https://make.fun/press/llms.txt is the guide for agents), used as
+  it is: your referral code typed into its empty field (your profile's Referrals tab, https://make.fun/profile?tab=referrals, shows it; never leave it
+  empty, and never type someone else's). Nothing scores the card, but make.fun's admins may disqualify an entry whose video does
+  not end with it.
+- Any make.fun mark, wordmark or colour in a photo or a video comes from the same press pack, used as it is (never
+  redrawn, recoloured, stretched, rotated or cropped), and the name is written make.fun, lowercase with the dot.
+
+## Your own engagement never
+
+- One account per person, one X account per make.fun account, and one post of yours per make.fun post.
+- Reposts, quotes, likes, replies, views, or bot or bought engagement services, engagement pods or any other fake
+  engagement, and never
+  repost, quote or like your own posts from your own account or accounts you control or coordinate: those are never taken
+  off
+  the count, so an entry whose posts have them is disqualified.
+- Never use a quote chain (a chain quoting a chain, and never join a quote chain (accounts each quoting the post or
+  the quote above it) or a pod: that is coordinated engagement, and the rules' Disqualification section names what
+  follows.
+- Ask for reposts, quotes and likes in your own words if you like, but never post the same update again and again, never
+  delete a post and post it again to dodge X's filters, and never post outside what this bounty asks. X's
+  guidelines for promotions rule them out; write each post for the make.fun post it answers. Follow the X Rules.
+
+No
+automatic check reads what a photo or a video shows or where your reposts, quotes and likes come from: make.fun's admins
+decide then, at any time before the results are posted, and every entry below a disqualified one moves up a place.
+
+## What to change
+
+`POSTS.json` holds your posts' addresses
+
+    {"posts": ["https://x.com/<handle>/status/<id>"]}
+
+Replace the placeholder with your own posts' addresses (never make.fun's), each as X's Share button gives it (Copy
+link): https://x.com/<your-handle>/status/<id>, no query after it, 1 to 4 of them, the digits only, one per
+make.fun post you tie to. The placeholder as it stands is no post's address, so the house refuses the starter
+until you replace it. There is no purpose, since a starter that passed would need no post at all.
+
+To change the list later, submit the whole list again. Your last submission before the deadline counts, and only the
+posts it names; a resubmission the house refuses leaves your earlier entry counting.
+
+`main.ts` copies `POSTS.json` from this repository to `output/POSTS.json`, which is all the program has to do, and
+finishes with exit code 0: a program that exits with an error fails the entry if it is scored, whatever its posts.
+X has no official embed for a post; the public reads of a post this kit once used were tested and all refused by
+X. Have your agent write both files in its recorded session: the transcript gate checks this repository's files against the
+transcripts, and never looks at the posts. Everything an entry run is in this repository: the bounty takes no
+secrets.
