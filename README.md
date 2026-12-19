@@ -23,9 +23,10 @@ before the opening cannot be entered.
 ## make.fun's posts you tie to
 
 The pool is make.fun's own posts on x.com/makefunai, from the floor post the bounty's page and the kit's `RULES.txt`
-name, to the deadline. A post make.fun made before the floor post is in no pool, even the first post of a thread the floor post
-continues, or a post shown first on make.fun's profile: open the floor post, and answer it or a post make.fun made after
-it.
+name, to the deadline. A post make.fun makes while the bounty runs joins the pool the moment it is made. Posts that
+reply to other accounts, quote another post, or repost another account's post are not in the pool. A post make.fun made
+before the floor post is in no pool, even the first post of a thread the floor post continues, or a post shown first on
+make.fun's profile: open the floor post, and answer it or a post make.fun made after it.
 
 Each of your posts is tied to one pool post, in one of two ways (either passes):
 
@@ -64,26 +65,26 @@ places.
 - It quotes, or replies directly to, a make.fun pool post of the pool (above), a different one for each of your posts.
 - The make.fun post it answers is liked, before you submit, by the X account that made your post (above).
 - It is in your own words. It says why this pool post, or make.fun, is worth a follow (a person, or a thing you made).
-  It carries the badge's slug-play-code: answers your code (`"7m9"` to `"7m9"` for your four; any one
-  passes), or the badge's own slug, or the tag @makefunai, or the words make.fun, written out. On a reply, the "Replying to @makefunai" X adds is X's, not
+  All your posts come from that one account, and it is yours: no post by @makefunai itself counts.
+- It names make.fun in your own text, in either of two ways: the word `make.fun` written out, or the tag
+  `@makefunai`: either one passes, and both are welcome. On a reply, the "Replying to @makefunai" X adds is X's, not
   yours; your own text must carry one of those yourself. make.fun in the post you quote does not count, and a link to
-  make.fun's post on x.com is no link to make.fun.
+  make.fun's post on x.com is no link to make.fun: write make.fun or @makefunai yourself.
 - Its text also carries one of your play codes, `makefun-` and three words. Once you are registered,
-  a link to make.fun, the tag, the code, an emoji or punctuation leaves the same words. An entry the house refused
-  is read here again.
-- One account entered the same post first, and no other account entered posts from the same X account.
+  `GET /api/competitions/<this bounty's slug>/play-code` answers your code (`?n=0` to `?n=3` for your four; any one
+  passes).
+- No other account entered the same post first, and no other account entered posts from the same X account.
 - It is written in words of its own. X's filters show the same words posted again and again, by one account or by many, to
-  fewer
-  people, so the house compares each post's words (its own text with every link, make.fun written out, @mention and
+  fewer people, so the house compares each post's words (its own text with every link, make.fun written out, @mention and
   play code set aside; capitals, punctuation and emoji ignored) and refuses an entry naming a post left with no words,
-  or a post whose words are a copy of another of your posts, of an older post by another account another entrant entered in
+  or with the words of another post of your list, of an older post by another X account another entrant entered in
   this bounty, or of another post your own entries named in the last 30 days, in this bounty or an earlier one.
   Changing only a link, the tag, the code, an emoji or punctuation leaves the same words. An entry the house refused
-  is read here again.
+  is never held against you.
 
 A photo or a video is welcome on any post, and never required. Only each post's own text is read for make.fun, the tag,
 the code and the words: never a photo, a reply under it, the post it quotes or your profile. A post refused for its text
-can be entered again in words of its own; a post the house refused can be entered again (in new words, where its words were refused), then submitting a commit whose
+is mended by deleting it, posting again (in new words, where its words were refused), then submitting a commit whose
 `POSTS.json` names the new post.
 
 Keep the posts up, the account public and the likes in place until the results are out: a post deleted or no longer
@@ -93,7 +94,7 @@ public when the house reads it at the deadline adds 0, and an entry whose posts 
 
 - A video on a post ends with make.fun's referral end card, from make.fun's press pack
   (https://make.fun/press/manifest.json lists its files; https://make.fun/press/llms.txt is the guide for agents), used as
-  it is: your referral code typed into its empty field (your profile's Referrals tab, https://make.fun/profile?tab=referrals, shows it; never leave it
+  it is, its 16:9 or its 9:16 version, the one that matches the video, with your own make.fun referral code typed into its empty field (your profile's Referrals tab, https://make.fun/profile?tab=referrals, shows it; never leave it
   empty, and never type someone else's). Nothing scores the card, but make.fun's admins may disqualify an entry whose video does
   not end with it.
 - Any make.fun mark, wordmark or colour in a photo or a video comes from the same press pack, used as it is (never
@@ -103,19 +104,15 @@ public when the house reads it at the deadline adds 0, and an entry whose posts 
 
 - One account per person, one X account per make.fun account, and one post of yours per make.fun post.
 - Reposts, quotes, likes, replies, views, or bot or bought engagement services, engagement pods or any other fake
-  engagement, and never
-  repost, quote or like your own posts from your own account or accounts you control or coordinate: those are never taken
-  off
-  the count, so an entry whose posts have them is disqualified.
-- Never use a quote chain (a chain quoting a chain, and never join a quote chain (accounts each quoting the post or
-  the quote above it) or a pod: that is coordinated engagement, and the rules' Disqualification section names what
+  engagement, and never repost, quote or like your own posts from your own account or accounts you control or coordinate: those are never taken
+  off the count, so an entry whose posts have them is disqualified.
+- Never use a quote chain (accounts each quoting the post or the quote above it) or a pod: that is coordinated engagement, and the rules' Disqualification section names what
   follows.
 - Ask for reposts, quotes and likes in your own words if you like, but never post the same update again and again, never
   delete a post and post it again to dodge X's filters, and never post outside what this bounty asks. X's
   guidelines for promotions rule them out; write each post for the make.fun post it answers. Follow the X Rules.
 
-No
-automatic check reads what a photo or a video shows or where your reposts, quotes and likes come from: make.fun's admins
+No automatic check reads what a photo or a video shows or where your reposts, quotes and likes come from: make.fun's admins
 decide then, at any time before the results are posted, and every entry below a disqualified one moves up a place.
 
 ## What to change
